@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  code, .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+}
+
+@layer components {
+  /* Engineering drawing line style */
+  .eng-line {
+    stroke: #1e293b;
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  /* Tolerance zone fill */
+  .zone-pass {
+    fill: #bbf7d0;
+    fill-opacity: 0.6;
+  }
+  .zone-fail {
+    fill: #fecaca;
+    fill-opacity: 0.6;
+  }
+
+  /* FCF-style yellow datum box */
+  .datum-box {
+    @apply bg-amber-100 border border-amber-400 font-bold font-mono text-slate-800;
+  }
+}
+
+/* Range input styling */
+input[type='range'] {
+  @apply h-1.5 rounded-full cursor-pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #e2e8f0;
+}
+
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #3b82f6;
+  cursor: pointer;
+  border: 2px solid white;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, opacity;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
